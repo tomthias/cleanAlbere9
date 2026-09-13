@@ -12,6 +12,7 @@ import ProfileEditor from './components/ProfileEditor';
 import * as LucideIcons from 'lucide-react';
 import { useCleaningData } from './hooks/useCleaningData';
 import { createSwapRequest, acceptSwapRequest, cancelSwapRequest } from './services/swapService';
+import { withEmoji } from './services/supabaseSync';
 
 const {
   ChevronDown,
@@ -217,7 +218,7 @@ const MainContent: React.FC = () => {
 
   return (
     <div className="max-w-7xl mx-auto p-4 md:p-12 pb-32 relative">
-      <UserSelector />
+      <UserSelector userProfiles={allUsersProfiles} />
       <SyncStatus isSyncing={isSyncing} isOnline={isOnline} lastSyncedAt={lastSynced} />
       <ProfileEditor
         isOpen={showProfile}
@@ -289,7 +290,7 @@ const MainContent: React.FC = () => {
               </div>
               <div className="flex-1">
                 <p className="font-bold text-amber-800 dark:text-amber-200 text-sm">
-                  {swap.original_person} {t.swapAlert} <span className="text-amber-600 dark:text-amber-400">{swap.areaLabel}</span>
+                  {withEmoji(swap.original_person, allUsersProfiles[swap.original_person])} {t.swapAlert} <span className="text-amber-600 dark:text-amber-400">{swap.areaLabel}</span>
                 </p>
                 <p className="text-amber-600 dark:text-amber-500 text-xs">{t.swapAlertAction}</p>
               </div>
@@ -331,6 +332,7 @@ const MainContent: React.FC = () => {
           onToggle={toggleTask}
           lang={lang}
           customColors={userColors}
+          userProfiles={allUsersProfiles}
         />
       )}
 
@@ -357,7 +359,7 @@ const MainContent: React.FC = () => {
                   {lang === 'en' ? activeTaskData.area.labelEn : activeTaskData.area.label}
                 </h2>
                 <h3 className="text-4xl font-black text-slate-900 dark:text-white tracking-tighter">
-                  {activeTaskData.assignee}
+                  {withEmoji(activeTaskData.assignee, allUsersProfiles[activeTaskData.assignee])}
                 </h3>
                 {activeTaskData.pendingSwap && (
                   <div className="mt-2 flex items-center gap-2 text-amber-500 font-bold text-xs uppercase tracking-widest">
@@ -525,7 +527,7 @@ const MainContent: React.FC = () => {
               <div className="space-y-6 overflow-y-auto max-h-[60vh] pr-2 custom-scrollbar">
                 {PEOPLE.map(person => (
                   <div key={person} className="space-y-3">
-                    <div className="text-[11px] font-black uppercase tracking-widest text-slate-400 dark:text-slate-600">{person}</div>
+                    <div className="text-[11px] font-black uppercase tracking-widest text-slate-400 dark:text-slate-600">{withEmoji(person, allUsersProfiles[person])}</div>
                     <div className="flex flex-wrap gap-2">
                       {colorOptions.map(color => (
                         <button

@@ -189,6 +189,12 @@ export interface UserProfile {
 }
 
 /**
+ * Antepone al nome l'emoji scelta dall'utente (se diversa da quella di default)
+ */
+export const withEmoji = (name: string, profile?: UserProfile): string =>
+  profile?.avatar && profile.avatar !== '👤' ? `${profile.avatar} ${name}` : name;
+
+/**
  * Carica i profili (avatar + displayName) di tutti gli utenti
  */
 export const loadAllUsersProfiles = async (): Promise<Record<Person, UserProfile>> => {

@@ -3,6 +3,7 @@ import React, { useMemo } from 'react';
 import { CleaningWeek, UserProgress, Person } from '../types';
 import { AREAS } from '../constants';
 import * as LucideIcons from 'lucide-react';
+import { UserProfile, withEmoji } from '../services/supabaseSync';
 
 interface MonthlyCalendarProps {
   weeks: CleaningWeek[];
@@ -10,9 +11,10 @@ interface MonthlyCalendarProps {
   onToggle: (weekId: number, area: string) => void;
   lang: 'it' | 'en';
   customColors?: Record<Person, string>;
+  userProfiles?: Record<Person, UserProfile>;
 }
 
-const MonthlyCalendar: React.FC<MonthlyCalendarProps> = ({ weeks, progress, onToggle, lang, customColors }) => {
+const MonthlyCalendar: React.FC<MonthlyCalendarProps> = ({ weeks, progress, onToggle, lang, customColors, userProfiles }) => {
   const months = useMemo(() => {
     const groups: { [key: string]: CleaningWeek[] } = {};
     const locale = lang === 'it' ? 'it-IT' : 'en-US';
@@ -80,7 +82,7 @@ const MonthlyCalendar: React.FC<MonthlyCalendarProps> = ({ weeks, progress, onTo
                           </span>
                         </div>
                         <div className={`px-2.5 py-1 rounded-lg text-[9px] font-black border transition-transform group-hover:scale-105 ${getPersonStyles(assignee as Person)}`}>
-                          {assignee.toUpperCase()}
+                          {withEmoji(assignee.toUpperCase(), userProfiles?.[assignee as Person])}
                         </div>
                       </div>
                     );

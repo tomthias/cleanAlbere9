@@ -3,12 +3,14 @@ import { Person } from '../types';
 import { PEOPLE } from '../constants';
 import { useUser } from './UserContext';
 import { User, Check } from 'lucide-react';
+import { UserProfile, withEmoji } from '../services/supabaseSync';
 
 interface UserSelectorProps {
     onSelect?: () => void;
+    userProfiles?: Record<Person, UserProfile>;
 }
 
-const UserSelector: React.FC<UserSelectorProps> = ({ onSelect }) => {
+const UserSelector: React.FC<UserSelectorProps> = ({ onSelect, userProfiles }) => {
     const { currentUser, setCurrentUser, isLoading } = useUser();
 
     const handleSelect = (person: Person) => {
@@ -42,7 +44,7 @@ const UserSelector: React.FC<UserSelectorProps> = ({ onSelect }) => {
                                         : 'border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-950 text-slate-600 dark:text-slate-400 hover:border-indigo-200 dark:hover:border-indigo-800'
                                     }`}
                             >
-                                {person}
+                                {withEmoji(person, userProfiles?.[person])}
                                 {currentUser === person && <Check size={16} className="absolute right-3 top-3" />}
                             </button>
                         ))}

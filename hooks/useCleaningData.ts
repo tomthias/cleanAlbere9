@@ -202,6 +202,18 @@ export const useCleaningData = (currentUser: Person | null) => {
         }
     };
 
+    // Profili con le modifiche dell'utente corrente applicate subito (senza ricaricare)
+    const profiles = useMemo(() => {
+        if (!currentUser) return allUsersProfiles;
+        return {
+            ...allUsersProfiles,
+            [currentUser]: {
+                avatar: userAvatar,
+                displayName: userDisplayName || allUsersProfiles[currentUser].displayName
+            }
+        };
+    }, [allUsersProfiles, currentUser, userAvatar, userDisplayName]);
+
     // Funzione per ricaricare gli swaps manualmente
     const refreshSwaps = async () => {
         try {
@@ -222,7 +234,7 @@ export const useCleaningData = (currentUser: Person | null) => {
         isSyncing, lastSynced,
         userAvatar, setUserAvatar,
         userDisplayName, setUserDisplayName,
-        allUsersProfiles,
+        allUsersProfiles: profiles,
         toggleTask,
         isOnline,
         refreshSwaps
