@@ -236,9 +236,9 @@ const MainContent: React.FC = () => {
           </h1>
           {currentUser && (
             <div className="text-sm font-bold text-slate-500 flex items-center gap-2">
-              <span>Ciao, {userDisplayName || currentUser}</span>
-              <button onClick={() => setShowProfile(true)} className="text-xs bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded-full hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
-                {userAvatar !== '👤' ? userAvatar : <UserCircle size={14} />}
+              <span>Ciao, {withEmoji(userDisplayName || currentUser, allUsersProfiles[currentUser])}</span>
+              <button onClick={() => setShowProfile(true)} className="text-xs bg-slate-100 dark:bg-slate-800 px-2.5 py-0.5 rounded-full hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+                Set emoji
               </button>
             </div>
           )}
