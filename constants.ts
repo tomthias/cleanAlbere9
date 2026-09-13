@@ -9,4 +9,4 @@ export const AREAS = [
   { id: 'ingressoLavanderia', label: 'Ingresso + Lavanderia', labelEn: 'Hall + Laundry', iconName: 'WashingMachine' },
 ] as const;
 
-export const PEOPLE: Person[] = ['Mattia', 'Martina', 'Shapa', 'Mariana'];
+export const PEOPLE: Person[] = ['Mattia', 'Martina', 'Shapa', 'Alessandro'];

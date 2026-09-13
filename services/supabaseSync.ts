@@ -196,7 +196,7 @@ export const loadAllUsersProfiles = async (): Promise<Record<Person, UserProfile
     Mattia: { avatar: '👤', displayName: 'Mattia' },
     Martina: { avatar: '👤', displayName: 'Martina' },
     Shapa: { avatar: '👤', displayName: 'Shapa' },
-    Mariana: { avatar: '👤', displayName: 'Mariana' }
+    Alessandro: { avatar: '👤', displayName: 'Alessandro' }
   };
 
   if (!supabase) return defaultProfiles;

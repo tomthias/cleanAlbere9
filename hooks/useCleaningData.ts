@@ -20,7 +20,7 @@ const defaultColors: Record<Person, string> = {
     Mattia: 'blue',
     Martina: 'rose',
     Shapa: 'emerald',
-    Mariana: 'violet'
+    Alessandro: 'violet'
 };
 
 export const useCleaningData = (currentUser: Person | null) => {
@@ -52,7 +52,7 @@ export const useCleaningData = (currentUser: Person | null) => {
         Mattia: { avatar: '👤', displayName: 'Mattia' },
         Martina: { avatar: '👤', displayName: 'Martina' },
         Shapa: { avatar: '👤', displayName: 'Shapa' },
-        Mariana: { avatar: '👤', displayName: 'Mariana' }
+        Alessandro: { avatar: '👤', displayName: 'Alessandro' }
     });
 
     const isInitialLoading = useRef(true);

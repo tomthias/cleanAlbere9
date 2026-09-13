@@ -2,13 +2,13 @@
 import { CleaningWeek, Person } from '../types';
 
 // Rotazioni randomizzate a partire dal 9 febbraio 2025
-// Bagni separati: bagno1 = Martina/Mattia, bagno2 = Shapa/Mariana
+// Bagni separati: bagno1 = Martina/Mattia, bagno2 = Shapa/Alessandro
 const rotationPattern: Record<string, Person[]> = {
   cucina: ['Shapa', 'Mattia', 'Martina'],
-  cestino: ['Mattia', 'Martina', 'Shapa', 'Mariana'],
+  cestino: ['Mattia', 'Martina', 'Shapa', 'Alessandro'],
   bagno1: ['Mattia', 'Martina'], // Solo Mattia e Martina
-  bagno2: ['Shapa', 'Mariana'], // Solo Shapa e Mariana
-  ingressoLavanderia: ['Martina', 'Mariana', 'Shapa', 'Mattia']
+  bagno2: ['Shapa', 'Alessandro'], // Solo Shapa e Alessandro
+  ingressoLavanderia: ['Martina', 'Alessandro', 'Shapa', 'Mattia']
 };
 
 export const generateCalendar = (): CleaningWeek[] => {

@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import { Person } from '../types';
+import { PEOPLE } from '../constants';
 
 interface UserContextType {
     currentUser: Person | null;
@@ -15,8 +16,11 @@ export const UserProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
     useEffect(() => {
         const savedUser = localStorage.getItem('flatmate_current_user');
-        if (savedUser) {
+        if (savedUser && PEOPLE.includes(savedUser as Person)) {
             setCurrentUser(savedUser as Person);
+        } else if (savedUser) {
+            // Utente salvato non più esistente (es. coinquilino cambiato): richiedi nuova selezione
+            localStorage.removeItem('flatmate_current_user');
         }
         setIsLoading(false);
     }, []);
