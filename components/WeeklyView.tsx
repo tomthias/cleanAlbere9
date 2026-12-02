@@ -27,6 +27,8 @@ interface WeeklyViewProps {
     onToggleTask: (weekId: number, areaId: string) => void;
     userColors: Record<Person, string>;
     userProfiles: Record<Person, UserProfile>;
+    currentUser: Person | null;
+    deadlineNear: boolean;
 }
 
 const WeeklyView: React.FC<WeeklyViewProps> = ({
@@ -47,7 +49,9 @@ const WeeklyView: React.FC<WeeklyViewProps> = ({
     onSelectTask,
     onToggleTask,
     userColors,
-    userProfiles
+    userProfiles,
+    currentUser,
+    deadlineNear
 }) => {
     return (
         <div className="flex flex-col gap-8">
@@ -121,6 +125,7 @@ const WeeklyView: React.FC<WeeklyViewProps> = ({
                                 onToggle={() => onToggleTask(currentViewDataSwapped.id, area.id)}
                                 isHighlighted={isNow}
                                 isOverdue={isPast && !isDone}
+                                isUrgent={deadlineNear && !isDone && area.assignee === currentUser}
                                 startDate={currentViewDataSwapped.startDate}
                                 endDate={currentViewDataSwapped.endDate}
                                 lang={lang}

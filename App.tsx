@@ -1,5 +1,5 @@
 import React, { useState, useMemo, useEffect } from 'react';
-import { isCurrentWeek } from './services/calendarLogic';
+import { isCurrentWeek, isDeadlineNear, getNow } from './services/calendarLogic';
 import { AREAS, PEOPLE } from './constants';
 import AreaCard, { areaSubTasks } from './components/AreaCard';
 import MonthlyCalendar from './components/MonthlyCalendar';
@@ -38,10 +38,10 @@ const {
 
 // Funzione per verificare se è troppo tardi per fare swap (dopo giovedì 23:00)
 const isSwapDeadlinePassed = (weekStartDate: Date): boolean => {
-  const now = new Date();
+  const now = getNow();
   // Giovedì = 4 (0=domenica, 1=lunedì, ..., 4=giovedì)
   const thursday = new Date(weekStartDate);
-  thursday.setDate(weekStartDate.getDate() + 4); // +4 giorni da lunedì (inizio settimana) = giovedì
+  thursday.setDate(weekStartDate.getDate() + 3); // +3 giorni da lunedì (inizio settimana) = giovedì
   thursday.setHours(23, 0, 0, 0);
   return now > thursday;
 };
@@ -133,7 +133,7 @@ const MainContent: React.FC = () => {
   const [isActionLocked, setIsActionLocked] = useState(false);
 
   const currentWeekIndex = useMemo(() => {
-    const now = new Date();
+    const now = getNow();
     const idx = weeks.findIndex(w => now >= w.startDate && now <= w.endDate);
     return idx === -1 ? 0 : idx;
   }, [weeks]);
@@ -148,7 +148,8 @@ const MainContent: React.FC = () => {
 
   const currentViewDataSwapped = activeWeeks[viewIdx];
   const isNow = isCurrentWeek(currentViewDataSwapped.startDate, currentViewDataSwapped.endDate);
-  const isPast = new Date() > currentViewDataSwapped.endDate;
+  const isPast = getNow() > currentViewDataSwapped.endDate;
+  const deadlineNear = isNow && isDeadlineNear(currentViewDataSwapped.endDate);
 
   const sortedAreas = useMemo(() => {
     const areasWithAssignees = AREAS.map(area => ({
@@ -324,6 +325,8 @@ const MainContent: React.FC = () => {
           onToggleTask={toggleTask}
           userColors={userColors}
           userProfiles={allUsersProfiles}
+          currentUser={currentUser}
+          deadlineNear={deadlineNear}
         />
       ) : (
         <MonthlyCalendar

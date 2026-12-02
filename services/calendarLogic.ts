@@ -15,8 +15,8 @@ const rotationPattern: Record<string, Person[]> = {
 
 export const generateCalendar = (): CleaningWeek[] => {
   const weeks: CleaningWeek[] = [];
-  // Data di inizio: 9 febbraio 2025 (domenica)
-  let currentStart = new Date(2025, 1, 9);
+  // Data di inizio: 10 febbraio 2025 (lunedì). Settimana: lunedì 00:00 → domenica 23:59
+  let currentStart = new Date(2025, 1, 10);
 
   for (let i = 0; i < 105; i++) {
     const weekId = i + 1;
@@ -40,8 +40,26 @@ export const generateCalendar = (): CleaningWeek[] => {
   return weeks;
 };
 
+// "Adesso". Solo in sviluppo si può simulare una data con ?now=2026-12-06T18:00 nell'URL
+export const getNow = (): Date => {
+  // @ts-ignore - import.meta.env è fornito da Vite
+  if (import.meta.env?.DEV) {
+    const override = new URLSearchParams(window.location.search).get('now');
+    if (override && !isNaN(Date.parse(override))) return new Date(override);
+  }
+  return new Date();
+};
+
+// Ore prima della fine della settimana (domenica 23:59) in cui scatta l'avviso
+export const DEADLINE_WARNING_HOURS = 48;
+
+export const isDeadlineNear = (end: Date, now: Date = getNow()): boolean => {
+  const msLeft = end.getTime() - now.getTime();
+  return msLeft > 0 && msLeft <= DEADLINE_WARNING_HOURS * 60 * 60 * 1000;
+};
+
 export const isCurrentWeek = (start: Date, end: Date): boolean => {
-  const now = new Date();
+  const now = getNow();
   return now >= start && now <= end;
 };
 

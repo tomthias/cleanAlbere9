@@ -34,6 +34,48 @@
       background-image: radial-gradient(circle at 0% 0%, #f8fafc 0%, #f1f5f9 100%);
     }
 
+    /* Glow rosso rotante per i compiti in scadenza */
+    @property --glow-angle {
+      syntax: '<angle>';
+      initial-value: 0deg;
+      inherits: false;
+    }
+
+    @keyframes glow-spin {
+      to { --glow-angle: 360deg; }
+    }
+
+    @keyframes glow-breathe {
+      0%, 100% { opacity: 0.55; }
+      50% { opacity: 0.95; }
+    }
+
+    .urgent-glow {
+      background: conic-gradient(from var(--glow-angle),
+          transparent 0deg,
+          #ef4444 50deg,
+          #f43f5e 100deg,
+          transparent 160deg,
+          transparent 190deg,
+          #dc2626 250deg,
+          #fb7185 290deg,
+          transparent 350deg);
+      animation: glow-spin 3.5s linear infinite;
+    }
+
+    .urgent-glow-blur {
+      filter: blur(18px);
+      animation: glow-spin 3.5s linear infinite, glow-breathe 2.4s ease-in-out infinite;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .urgent-glow, .urgent-glow-blur {
+        animation: none;
+        background: #ef4444;
+        opacity: 0.5;
+      }
+    }
+
     .dark body {
       background-color: #020617;
       background-image: radial-gradient(circle at 0% 0%, #0f172a 0%, #020617 100%);

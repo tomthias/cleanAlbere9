@@ -3,6 +3,7 @@ import React from 'react';
 import { Person } from '../types';
 import * as LucideIcons from 'lucide-react';
 import { UserProfile } from '../services/supabaseSync';
+import { getNow } from '../services/calendarLogic';
 
 interface AreaCardProps {
   id: string;
@@ -13,6 +14,7 @@ interface AreaCardProps {
   onToggle: () => void;
   isHighlighted: boolean;
   isOverdue: boolean;
+  isUrgent?: boolean; // scadenza vicina, non fatto, ed è il compito dell'utente corrente
   startDate: Date;
   endDate: Date;
   lang: 'it' | 'en';
@@ -52,6 +54,8 @@ const AreaCard: React.FC<AreaCardProps> = ({
   onToggle,
   isHighlighted,
   isOverdue,
+  isUrgent = false,
+  endDate,
   lang,
   customColor,
   userProfile
@@ -70,15 +74,28 @@ const AreaCard: React.FC<AreaCardProps> = ({
   const theme = getTheme(customColor);
 
   const labels = {
-    it: { overdue: "Ritardo", ongoing: "In corso" },
-    en: { overdue: "Overdue", ongoing: "Ongoing" }
+    it: { overdue: "Ritardo", ongoing: "In corso", dueSoon: "Scade", hoursLeft: "h" },
+    en: { overdue: "Overdue", ongoing: "Ongoing", dueSoon: "Due in", hoursLeft: "h" }
   }[lang];
 
+  const hoursLeft = Math.max(1, Math.ceil((endDate.getTime() - getNow().getTime()) / 3_600_000));
+
   return (
+    <div className={`relative h-full transition-transform duration-500 ${isUrgent ? 'scale-[1.03]' : ''}`}>
+      {isUrgent && (
+        <>
+          {/* Alone rosso sfocato che ruota dietro la card */}
+          <div aria-hidden className="urgent-glow urgent-glow-blur absolute -inset-1 rounded-[2.75rem] pointer-events-none" />
+          {/* Bordo rosso netto che ruota */}
+          <div aria-hidden className="urgent-glow absolute -inset-[3px] rounded-[2.65rem] pointer-events-none" />
+        </>
+      )}
     <div
-      className={`group relative flex flex-col p-6 rounded-[2.5rem] border-[3px] transition-all duration-500 cursor-pointer select-none
+      className={`group relative h-full flex flex-col p-6 rounded-[2.5rem] border-[3px] transition-all duration-500 cursor-pointer select-none
         ${isDone
           ? 'bg-slate-50 border-slate-200 opacity-60 grayscale-[0.5] dark:bg-slate-900/50 dark:border-slate-800'
+          : isUrgent
+            ? 'bg-white border-red-100 dark:bg-slate-900 dark:border-red-950'
           : isOverdue
             ? 'bg-white border-orange-200 shadow-2xl shadow-orange-100 scale-[1.03] dark:bg-slate-900 dark:border-orange-500/30 dark:shadow-orange-950/20'
             : isHighlighted
@@ -88,7 +105,7 @@ const AreaCard: React.FC<AreaCardProps> = ({
     >
       <div className="flex justify-between items-center mb-6">
         <div className="flex gap-3 items-center">
-          <div className={`p-4 rounded-2xl transition-transform duration-500 ${isDone ? 'bg-slate-200 text-slate-400 dark:bg-slate-800 dark:text-slate-500' : isOverdue ? 'bg-orange-50 text-orange-600 dark:bg-orange-900/20 dark:text-orange-400' : 'bg-indigo-50 text-indigo-600 dark:bg-indigo-900/20 dark:text-indigo-400'}`}>
+          <div className={`p-4 rounded-2xl transition-transform duration-500 ${isDone ? 'bg-slate-200 text-slate-400 dark:bg-slate-800 dark:text-slate-500' : isUrgent ? 'bg-red-50 text-red-600 dark:bg-red-900/20 dark:text-red-400' : isOverdue ? 'bg-orange-50 text-orange-600 dark:bg-orange-900/20 dark:text-orange-400' : 'bg-indigo-50 text-indigo-600 dark:bg-indigo-900/20 dark:text-indigo-400'}`}>
             <IconComponent size={28} strokeWidth={2.2} />
           </div>
         </div>
@@ -105,7 +122,12 @@ const AreaCard: React.FC<AreaCardProps> = ({
           </div>
         ) : (
           <div className="flex items-center gap-3">
-            {isOverdue ? (
+            {isUrgent ? (
+              <div className="flex items-center gap-1.5 bg-red-600 text-white rounded-full px-4 py-1.5 text-[11px] font-black uppercase tracking-tighter shadow-lg shadow-red-200 dark:shadow-none">
+                <LucideIcons.AlarmClock size={14} />
+                <span>{labels.dueSoon} {hoursLeft}{labels.hoursLeft}</span>
+              </div>
+            ) : isOverdue ? (
               <div className="flex items-center gap-1.5 bg-orange-600 text-white rounded-full px-4 py-1.5 text-[11px] font-black uppercase tracking-tighter shadow-lg shadow-orange-200 dark:shadow-none">
                 <LucideIcons.AlertCircle size={14} />
                 <span>{labels.overdue}</span>
@@ -149,6 +171,7 @@ const AreaCard: React.FC<AreaCardProps> = ({
           →
         </div>
       </div>
+    </div>
     </div>
   );
 };
