@@ -1,5 +1,5 @@
 
-export type Person = 'Mattia' | 'Martina' | 'Shapa' | 'Alessandro';
+export type Person = 'Mattia' | 'Martina' | 'Balì' | 'Alessandro';
 
 export interface CleaningWeek {
   id: number;

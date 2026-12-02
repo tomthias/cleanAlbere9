@@ -201,7 +201,7 @@ export const loadAllUsersProfiles = async (): Promise<Record<Person, UserProfile
   const defaultProfiles: Record<Person, UserProfile> = {
     Mattia: { avatar: '👤', displayName: 'Mattia' },
     Martina: { avatar: '👤', displayName: 'Martina' },
-    Shapa: { avatar: '👤', displayName: 'Shapa' },
+    Balì: { avatar: '👤', displayName: 'Balì' },
     Alessandro: { avatar: '👤', displayName: 'Alessandro' }
   };
 

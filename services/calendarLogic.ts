@@ -4,13 +4,13 @@ import { CleaningWeek, Person } from '../types';
 // Rotazione equa su cicli di 4 settimane: ognuno fa 1 volta cucina, cestino e
 // ingresso+lavanderia e 2 volte il proprio bagno. Ogni settimana una sola persona
 // ha 2 mansioni, e a turno tocca a tutti.
-// Bagni separati: bagno1 = Mattia/Martina, bagno2 = Shapa/Alessandro
+// Bagni separati: bagno1 = Mattia/Martina, bagno2 = Balì/Alessandro
 const rotationPattern: Record<string, Person[]> = {
-  cucina: ['Shapa', 'Martina', 'Alessandro', 'Mattia'],
-  cestino: ['Martina', 'Shapa', 'Mattia', 'Alessandro'],
+  cucina: ['Balì', 'Martina', 'Alessandro', 'Mattia'],
+  cestino: ['Martina', 'Balì', 'Mattia', 'Alessandro'],
   bagno1: ['Mattia', 'Martina'], // Solo Mattia e Martina
-  bagno2: ['Shapa', 'Alessandro'], // Solo Shapa e Alessandro
-  ingressoLavanderia: ['Alessandro', 'Mattia', 'Martina', 'Shapa']
+  bagno2: ['Balì', 'Alessandro'], // Solo Balì e Alessandro
+  ingressoLavanderia: ['Alessandro', 'Mattia', 'Martina', 'Balì']
 };
 
 export const generateCalendar = (): CleaningWeek[] => {

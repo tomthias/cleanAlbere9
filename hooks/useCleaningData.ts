@@ -19,7 +19,7 @@ import {
 const defaultColors: Record<Person, string> = {
     Mattia: 'blue',
     Martina: 'rose',
-    Shapa: 'emerald',
+    Balì: 'emerald',
     Alessandro: 'violet'
 };
 
@@ -51,7 +51,7 @@ export const useCleaningData = (currentUser: Person | null) => {
     const [allUsersProfiles, setAllUsersProfiles] = useState<Record<Person, UserProfile>>({
         Mattia: { avatar: '👤', displayName: 'Mattia' },
         Martina: { avatar: '👤', displayName: 'Martina' },
-        Shapa: { avatar: '👤', displayName: 'Shapa' },
+        Balì: { avatar: '👤', displayName: 'Balì' },
         Alessandro: { avatar: '👤', displayName: 'Alessandro' }
     });
 
